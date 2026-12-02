@@ -169,6 +169,25 @@ fonctionnement établi est :
   Publiés ensuite à la demande de Paul : gare-de-rennes, fachhochschule-rosenheim,
   tour-saint-gobain, step-wurtzbourg (tuile large), garching — intercalés dans la mosaïque
   (15 projets + 3 grandes tuiles = 24 cases, grille pleine).
+- Déc. 2026 : `centre-aquatique-olympique` (CAO Saint-Denis, LEICHT France, pour Mathis :
+  dimensionnement d'une très grosse ferrure invisible sur les photos) créé en `draft: true`,
+  sans photos pour l'instant (photos Leica © LEF-T dans Nextcloud2 « LF Communication/Photothèque/
+  261128 Piscine Olympique », à ajouter). Villeneuve : 7 photos Leica © LEF-T ajoutées en galerie
+  (01–03 intérieur charpente, 04–07 extérieur), couverture © Mathis inchangée.
+- Déc. 2026 : refonte accueil (section « À propos » sous la photo) + Bureau (équipe /
+  fonctionnement) préparée puis **annulée à la demande de Paul** (il retravaille les textes) :
+  index.html, bureau.html et styles.css remis à l'état du dernier commit. Les versions
+  préparées sont gardées dans « Claude outputs/brouillon-accueil-bureau-2026-12/ ».
+- Déc. 2026 : rangement des photos : Paul centralise les sources dans Nextcloud2
+  « LF Communication/Photos site web LEF-T/<PROJET>/ » (ARBORETUM, CONDORCET, GRASSAU,
+  INTECHMER, PINARD, SCHIRMECK, Ste Germaine, VILLE-NEUVE-LA GARENNE, VILLEJUIF…). Y chercher
+  d'abord les photos d'un projet. Condorcet 04.jpg = IMG_5163.HEIC de ce dossier (colis
+  Condorcet chez Mathis, © LEF-T). Les HEIC iPhone ne s'ouvrent pas avec ImageMagick ici :
+  décodage manuel (grille de tuiles HEVC → ffmpeg) fait dans le conteneur cloud.
+- **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
+  radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
+  la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,
+  Marais du Refuge. Entité, textes, photos et crédits à demander à Paul pour chacun.
 - **Reste à faire, si Paul le demande** : 14 autres projets de ce même pptx n'ont pas
   encore été sélectionnés/ajoutés. Ne pas les ajouter sans qu'il les ait explicitement
   choisis.

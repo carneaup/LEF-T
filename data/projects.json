@@ -139,7 +139,15 @@
         "Reconstruction of the Villeneuve-la-Garenne market hall and construction of a car park, together with the redevelopment of the surrounding area: a new forecourt, upgraded adjacent streets and a renovated shoppers' car park.",
         "We carried out the execution studies for the timber framing contractor."
       ],
-      "gallery": [],
+      "gallery": [
+        "assets/images/halle-villeneuve-la-garenne/01.jpg",
+        "assets/images/halle-villeneuve-la-garenne/02.jpg",
+        "assets/images/halle-villeneuve-la-garenne/03.jpg",
+        "assets/images/halle-villeneuve-la-garenne/04.jpg",
+        "assets/images/halle-villeneuve-la-garenne/05.jpg",
+        "assets/images/halle-villeneuve-la-garenne/06.jpg",
+        "assets/images/halle-villeneuve-la-garenne/07.jpg"
+      ],
       "facts": {
         "client": "Mairie de Villeneuve-la-Garenne",
         "architect": "Atelier du Pont",
@@ -149,6 +157,32 @@
       "facts_en": {
         "surface": "2,410 m² (hall and shops), 3,000 m² (car park), 8,700 m² (public space)"
       }
+    },
+    {
+      "id": "centre-aquatique-olympique",
+      "title": "Centre aquatique olympique, Saint-Denis",
+      "title_en": "Olympic Aquatics Centre, Saint-Denis",
+      "image": "assets/images/centre-aquatique-olympique/cover.jpg",
+      "category": "structure",
+      "firm": "leicht-france",
+      "featured": false,
+      "year": "2024",
+      "location": "Saint-Denis, France",
+      "location_en": "Saint-Denis, France",
+      "description": [
+        "Centre aquatique olympique des Jeux de Paris 2024, à Saint-Denis : une toiture concave en bois lamellé-collé d'environ 90 m de portée, réalisée par l'entreprise Mathis.",
+        "Pour Mathis, nous avons dimensionné une ferrure d'assemblage hors norme de la charpente : une pièce essentielle, aujourd'hui invisible dans l'ouvrage fini."
+      ],
+      "description_en": [
+        "Olympic Aquatics Centre for the Paris 2024 Games in Saint-Denis: a concave glulam timber roof spanning about 90 m, built by the timber contractor Mathis.",
+        "For Mathis, we designed an exceptionally large steel connection of the roof structure: an essential part, now hidden from view in the finished building."
+      ],
+      "gallery": [],
+      "facts": {
+        "client": "Métropole du Grand Paris",
+        "architect": "VenhoevenCS, Ateliers 2/3/4/"
+      },
+      "draft": true
     },
     {
       "id": "cargo-schwehhr",
@@ -234,7 +268,8 @@
       "gallery": [
         "assets/images/ilot-condorcet/01.jpg",
         "assets/images/ilot-condorcet/02.jpg",
-        "assets/images/ilot-condorcet/03.jpg"
+        "assets/images/ilot-condorcet/03.jpg",
+        "assets/images/ilot-condorcet/04.jpg"
       ],
       "facts": {
         "address": "4-8 rue Condorcet, 75009 Paris, France",
