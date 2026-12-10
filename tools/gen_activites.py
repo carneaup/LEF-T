@@ -39,13 +39,13 @@ A = [
    "When off-the-shelf tools are not enough, we write our own. With Grasshopper and Rhino.Inside, we link geometry, analysis and fabrication directly, and we develop plugins for RFEM, Cadwork and other software.",
    "This computational design lets us quickly explore many variants, optimise shapes and sections, and automate repetitive tasks so that more time goes into design."])),
  dict(id='robotique', img='assets/images/activites/robotique-emprinte.jpg', ex=[],
-  fr=("Robotique et construction", [
+  fr=("Robotique et fabrication", [
    "Avec notre partenaire Dédalis, nous travaillons sur l'impression 3D béton et l'architecture robotique : des procédés qui mettent la matière seulement là où elle travaille et ouvrent la voie à des formes impossibles à coffrer.",
    "Nous y apportons notre regard d'ingénieur structure : une conception adaptée au procédé, la justification des éléments imprimés, et le passage du prototype à l'ouvrage."]),
-  en=("Robotics and construction", [
+  en=("Robotics and fabrication", [
    "With our partner Dédalis, we work on 3D concrete printing and robotic architecture: processes that place material only where it works and open the way to shapes that could never be formworked.",
    "We bring a structural engineer's perspective: design adapted to the process, verification of printed elements, and the step from prototype to building."])),
- dict(id='recherche', img=None, paper=True, ex=['cargo-schwehhr','g1-analyse-modale'], links=[('Automation in Construction, 2020','https://doi.org/10.1016/j.autcon.2020.103184'),('Cement and Concrete Research, 2022','https://doi.org/10.1016/j.cemconres.2022.106741')],
+ dict(id='recherche', img='assets/images/activites/recherche-article.png', ex=['cargo-schwehhr','g1-analyse-modale'], links=[('Automation in Construction, 2020','https://doi.org/10.1016/j.autcon.2020.103184'),('Cement and Concrete Research, 2022','https://doi.org/10.1016/j.cemconres.2022.106741')],
   fr=("Recherche et développement", [
    "Une part de notre temps va à des projets de recherche et développement. Ils nous permettent d'appliquer nos méthodes à d'autres domaines et d'en revenir avec de nouvelles idées.",
    "Avec Leicht-bikes, nous mettons notre savoir-faire au service de la conception de vélos : calcul aux éléments finis de cadres en carbone, analyse modale, développement d'un vélo cargo pensé pour la ville.",

@@ -213,8 +213,8 @@ fonctionnement établi est :
 - Déc. 2026 : vignettes de la page Activités — conception = coupe de charpente LEF-T (activites/conception-coupe.png, capture de plan fournie par Paul), calcul = CFD vélo
   (r2-cfd/01.jpg), expertise = Sony Center Berlin (assets/images/activites/, photo de Paul
   créditée LEF-T, horodatage recadré), modélisation 3D **et BIM** = maquette Condorcet (02.jpg),
-  robotique = robot emPrinte en impression (© emPrinte ; ancienne photo Dédalis écartée, cf. Dedalis/03_Communication/
-  Presentation_Dedalis/_photos/Impression3D), R&D = vignette typographique « page de titre »
+  « Robotique et fabrication » = robot emPrinte en impression (© emPrinte ; ancienne photo Dédalis écartée, cf. Dedalis/03_Communication/
+  Presentation_Dedalis/_photos/Impression3D), R&D = capture de la 1re page de l'article (© Elsevier) ;
   d'article (Automation in Construction 2020) + liens DOI ; programmation = tuile « { } » en
   attente d'une capture de script de Paul. La page est générée par **tools/gen_activites.py**
   (textes FR/EN dedans) : modifier le script puis le relancer depuis la racine du site.
