@@ -56,6 +56,7 @@
 
     "assets/images/activites/conception-coupe.png": { "author": "LEF-T", "label": "Page Activités : coupe de charpente", "label_en": "Services page: roof structure section" },
     "assets/images/activites/recherche-article.png": { "author": "Elsevier", "label": "Page Activités : article Automation in Construction (2020)", "label_en": "Services page: Automation in Construction paper (2020)" },
+    "assets/images/activites/programmation-grasshopper.png": { "author": "LEF-T", "label": "Page Activités : définition Grasshopper", "label_en": "Services page: Grasshopper definition" },
     "assets/images/activites/expertise-sony-center.jpg": { "author": "LEF-T", "label": "Page Activités : Sony Center, Berlin", "label_en": "Services page: Sony Center, Berlin" },
     "assets/images/activites/robotique-emprinte.jpg": { "author": "emPrinte", "label": "Page Activités : impression 3D béton", "label_en": "Services page: 3D concrete printing" },
     "assets/images/halle-villeneuve-la-garenne/cover.jpg": { "author": "Mathis" },

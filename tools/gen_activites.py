@@ -31,7 +31,7 @@ A = [
   en=("3D modelling and BIM", [
    "We model our projects in 3D: parametrically when the geometry calls for it (Rhino, Grasshopper), in BIM when the project requires it. For timber, we draw down to the fabrication parts with Cadwork.",
    "A single model, shared with the architect and the contractors, limits errors between design, analysis and fabrication."])),
- dict(id='programmation', img=None, glyph='{ }', ex=[],
+ dict(id='programmation', img='assets/images/activites/programmation-grasshopper.png', ex=[],
   fr=("Programmation et optimisation", [
    "Quand les outils du marché ne suffisent pas, nous écrivons les nôtres. Avec Grasshopper et Rhino.Inside, nous relions directement la géométrie, le calcul et la fabrication, et nous développons des plugins pour RFEM, Cadwork et d'autres logiciels.",
    "Ce computational design nous permet d'explorer rapidement de nombreuses variantes, d'optimiser formes et sections, et d'automatiser les tâches répétitives pour consacrer plus de temps à la conception."]),
