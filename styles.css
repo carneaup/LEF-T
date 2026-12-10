@@ -779,7 +779,8 @@ body.home-page .header .lang-current {
 
 .partners-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* 4 partenaires sur une ligne (ordinateur), 2 × 2 sur tablette, 1 sur mobile */
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-top: 10px;
 }
@@ -1742,5 +1743,17 @@ body.lightbox-open {
         grid-template-columns: 1fr;
         gap: 4px;
         padding: 30px 0;
+    }
+}
+
+@media (max-width: 1000px) {
+    .partners-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .partners-list {
+        grid-template-columns: 1fr;
     }
 }
