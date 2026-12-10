@@ -74,8 +74,8 @@ function generateProjectCard(project, size) {
         '<h3>' + title + '</h3>' +
         // L'année est facultative ; "year_en" permet une traduction (ex. "En cours" / "Ongoing")
         '<p>' + location + (year ? ' - ' + year : '') + '</p>' +
-        // Entité (LEICHT France, LEICHT, FTR, LEF-T) sous le lieu et l'année
-        (firmName(project) ? '<p class="project-tile-firm">' + firmName(project) + '</p>' : '') +
+        // Déc. 2026 : l'entité (LEICHT France, LEF-T…) n'est plus affichée sur les
+        // vignettes, seulement dans la fiche technique du projet.
         '</div>' +
         // Crédit de l'image (« © Auteur »), voir js/credits.js et data/credits.json
         (typeof creditHTML === 'function' ? creditHTML(tileSrc) : '');
@@ -148,7 +148,14 @@ function mosaicColumns() {
     return n || 6;
 }
 
+// Déc. 2026 : Paul préfère des tuiles toutes de la même taille. Passer à true
+// pour revenir aux grandes tuiles ("tile": "large") et aux dernières rangées élargies.
+const MOSAIC_VARIABLE_TILES = false;
+
 function arrangeMosaic(projects, cols) {
+    if (!MOSAIC_VARIABLE_TILES) {
+        return projects.map(function(p) { return { project: p, size: 'small' }; });
+    }
     cols = cols || 6;
     const perBlock = Math.max(0, 2 * cols - 4);
     const large = projects.filter(function(p) { return p.tile === 'large'; });

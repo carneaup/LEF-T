@@ -225,6 +225,9 @@ fonctionnement établi est :
   jaune + 1–2 phrases, plus de sections détaillées 01–07 ni d'exemples de projets). Textes courts
   dans le dict SHORT de tools/gen_activites.py ; les textes longs y restent (inutilisés). Ancienne
   version gardée dans « Claude outputs/_to_delete/activites_version_detaillee.html ».
+- Déc. 2026 (fin de journée) : **toutes les tuiles de la mosaïque à la même taille** (constante
+  MOSAIC_VARIABLE_TILES = false dans js/projects.js ; les champs "tile": "large" restent dans
+  projects.json mais sont ignorés, ainsi que l'élargissement de la dernière rangée).
 - **Projets à ajouter plus tard (liste de Paul, mise à jour le 10 déc. 2026 — ne rien faire avant qu'il le demande)** :
   zoo de Hellabrunn (Munich) : Urwaldhaus, Schildkrötenhaus, Dschungelzelt, Großvoliere ;
   projets DBDS biogaz ; radôme de Pleumeur-Bodou ; radôme de Raisting (+ mission de monitoring) ;
