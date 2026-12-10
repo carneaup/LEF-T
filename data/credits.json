@@ -54,6 +54,8 @@
     "assets/images/aquascope/cover.jpg": { "author": "Taiyo Europe" },
     "assets/images/aquascope/01.jpg": { "author": "Taiyo Europe" },
 
+    "assets/images/activites/expertise-sony-center.jpg": { "author": "LEF-T", "label": "Page Activités : Sony Center, Berlin", "label_en": "Services page: Sony Center, Berlin" },
+    "assets/images/activites/robotique-emprinte.jpg": { "author": "emPrinte", "label": "Page Activités : impression 3D béton", "label_en": "Services page: 3D concrete printing" },
     "assets/images/halle-villeneuve-la-garenne/cover.jpg": { "author": "Mathis" },
     "assets/images/halle-villeneuve-la-garenne/01.jpg": { "author": "LEF-T" },
     "assets/images/halle-villeneuve-la-garenne/02.jpg": { "author": "LEF-T" },

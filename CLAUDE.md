@@ -210,6 +210,14 @@ fonctionnement établi est :
   Wurtzbourg repassés en petit). Nouveau champ facultatif **`tileImage`** : visuel de la
   mosaïque / des vignettes, distinct de `image` (photo principale de la fiche + fond d'accueil).
   Villeneuve : tileImage = 02.jpg (charpente intérieure, © LEF-T), image = photo Mathis.
+- Déc. 2026 : vignettes de la page Activités — conception = Swatch (cover), calcul = CFD vélo
+  (r2-cfd/01.jpg), expertise = Sony Center Berlin (assets/images/activites/, photo de Paul
+  créditée LEF-T, horodatage recadré), modélisation 3D **et BIM** = maquette Condorcet (02.jpg),
+  robotique = robot emPrinte en impression (© emPrinte ; ancienne photo Dédalis écartée, cf. Dedalis/03_Communication/
+  Presentation_Dedalis/_photos/Impression3D), R&D = vignette typographique « page de titre »
+  d'article (Automation in Construction 2020) + liens DOI ; programmation = tuile « { } » en
+  attente d'une capture de script de Paul. La page est générée par **tools/gen_activites.py**
+  (textes FR/EN dedans) : modifier le script puis le relancer depuis la racine du site.
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,
