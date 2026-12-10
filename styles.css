@@ -1757,3 +1757,54 @@ body.lightbox-open {
         grid-template-columns: 1fr;
     }
 }
+
+/* Sous-titre sous le logo : page d'accueil uniquement (déc. 2026). */
+.logo-tagline {
+    display: none;
+}
+
+body.home-page .header .logo-tagline {
+    display: block;
+    margin-top: -2px;
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 768px) {
+    body.home-page .header .logo-tagline {
+        font-size: 0.85rem;
+    }
+}
+
+/* Menu à 4 entrées (Activités ajouté) : sur mobile, le menu et le sélecteur
+   de langue occupent toute la largeur sous le logo (menu à gauche, FR/EN à
+   droite) au lieu de déborder de l'écran. */
+@media (max-width: 768px) {
+    .header-right {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .header-right .nav-main {
+        order: 0;
+        width: auto;
+        margin-top: 0;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-main {
+        gap: 14px;
+    }
+
+    .nav-main a {
+        font-size: 0.92rem;
+    }
+}

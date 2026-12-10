@@ -148,6 +148,10 @@ function translateHeader() {
         const key = link.getAttribute('data-i18n').split('.').pop();
         translateElement(link, lang, 'header.nav.' + key);
     });
+
+    // Sous-titre sous le logo (affiché sur la page d'accueil uniquement, cf. styles.css)
+    const tagline = document.querySelector('.logo-tagline[data-i18n]');
+    if (tagline) translateElement(tagline, lang, 'header.tagline');
 }
 
 function translateFooter() {
