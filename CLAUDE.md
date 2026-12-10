@@ -184,6 +184,16 @@ fonctionnement établi est :
   d'abord les photos d'un projet. Condorcet 04.jpg = IMG_5163.HEIC de ce dossier (colis
   Condorcet chez Mathis, © LEF-T). Les HEIC iPhone ne s'ouvrent pas avec ImageMagick ici :
   décodage manuel (grille de tuiles HEVC → ffmpeg) fait dans le conteneur cloud.
+- Déc. 2026 : nouvelle page **`pages/activites.html`** (« Activités » / « Services »), placée avant
+  Projets dans le menu (`includes/header.html` + clé `header.nav.activites` des traductions) et
+  dans sitemap.xml. Modèle : page Services de summum.engineering — intro, 7 vignettes (ancres),
+  puis détail numéroté 01–07 avec projets en exemple : conception, calcul/dimensionnement (EF),
+  expertises/diagnostics, modélisation 3D, programmation/optimisation (computational design),
+  robotique (impression 3D béton avec Dédalis), R&D (vélos Leicht-bikes). Page générée depuis
+  un script Python (textes FR/EN dans le script) ; vignettes sans photo (programmation,
+  robotique) = tuile sombre typographique en attendant des visuels. Crédits des vignettes via
+  `data-credit-src` + js/credits.js. Texte d'accueil « La juste matière, au bon endroit »
+  rédigé avec Paul dans le chat, pas encore intégré.
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,
