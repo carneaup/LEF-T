@@ -206,6 +206,10 @@ fonctionnement établi est :
   Technologies » sous le logo, page d'accueil seulement (clé header.tagline) ; menu mobile
   revu (menu à gauche, FR/EN à droite). Texte de présentation « La juste matière » + culture
   de la fabrication destiné à la page Bureau, en cours de validation avec Paul.
+- Déc. 2026 : grandes tuiles = Villeneuve-la-Garenne, Villejuif, Intechmer (Grassau, Mémorial,
+  Wurtzbourg repassés en petit). Nouveau champ facultatif **`tileImage`** : visuel de la
+  mosaïque / des vignettes, distinct de `image` (photo principale de la fiche + fond d'accueil).
+  Villeneuve : tileImage = 06.jpg (avancée de toiture courbe, © LEF-T), image = photo Mathis.
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,

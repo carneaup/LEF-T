@@ -56,7 +56,10 @@ function firmName(project) {
 
 function generateProjectCard(project, size) {
     const isEN = getLang() === 'EN';
-    const image = PROJECTS_BASE_PATH + project.image;
+    // "tileImage" (facultatif) : visuel propre à la mosaïque / aux vignettes, sans
+    // changer la photo principale de la fiche ni le fond d'accueil ("image").
+    const tileSrc = project.tileImage || project.image;
+    const image = PROJECTS_BASE_PATH + tileSrc;
     // L'URL est calculée depuis l'id : une seule page projet.html sert tous les
     // projets, son contenu dépend de "?id=...". Ainsi ajouter/retirer un projet
     // ne demande jamais de créer ou supprimer de fichier HTML, juste d'éditer
@@ -75,7 +78,7 @@ function generateProjectCard(project, size) {
         (firmName(project) ? '<p class="project-tile-firm">' + firmName(project) + '</p>' : '') +
         '</div>' +
         // Crédit de l'image (« © Auteur »), voir js/credits.js et data/credits.json
-        (typeof creditHTML === 'function' ? creditHTML(project.image) : '');
+        (typeof creditHTML === 'function' ? creditHTML(tileSrc) : '');
     const card = document.createElement('a');
     // Tuile double (2 × 2) dans la mosaïque, à gauche ou à droite de son bloc.
     card.className = 'project-tile' + (size === 'large-left' ? ' project-tile--large project-tile--left'

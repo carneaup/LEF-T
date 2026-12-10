@@ -7,7 +7,6 @@
       "image": "assets/images/gymnase-grassau/cover.jpg",
       "category": "structure",
       "featured": false,
-      "tile": "large",
       "year": "2024",
       "location": "Grassau, Allemagne",
       "location_en": "Grassau, Germany",
@@ -126,6 +125,7 @@
       "title": "Halle de marché de Villeneuve-la-Garenne",
       "title_en": "Villeneuve-la-Garenne Market Hall",
       "image": "assets/images/halle-villeneuve-la-garenne/cover.jpg",
+      "tileImage": "assets/images/halle-villeneuve-la-garenne/06.jpg",
       "category": "structure",
       "featured": true,
       "year": "2025",
@@ -156,7 +156,8 @@
       },
       "facts_en": {
         "surface": "2,410 m² (hall and shops), 3,000 m² (car park), 8,700 m² (public space)"
-      }
+      },
+      "tile": "large"
     },
     {
       "id": "centre-aquatique-olympique",
@@ -243,7 +244,8 @@
       },
       "facts_en": {
         "client": "Société des grands projets (formerly Société du Grand Paris)"
-      }
+      },
+      "tile": "large"
     },
     {
       "id": "ilot-condorcet",
@@ -426,7 +428,6 @@
       "image": "assets/images/memorial-alsace-moselle/cover.jpg",
       "category": "structure",
       "featured": false,
-      "tile": "large",
       "year": "2025",
       "location": "Schirmeck, France",
       "location_en": "Schirmeck, France",
@@ -485,8 +486,7 @@
       "facts_en": {
         "client": "City of Würzburg",
         "surface": "4 000 m² of membrane"
-      },
-      "tile": "large"
+      }
     },
     {
       "id": "garching",
@@ -570,7 +570,8 @@
       },
       "facts_en": {
         "surface": "3,745 m² (existing + extension), including 2,166 m² of extension"
-      }
+      },
+      "tile": "large"
     },
     {
       "id": "fachhochschule-rosenheim",

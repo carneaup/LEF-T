@@ -151,3 +151,11 @@ Le carrousel de la page d'accueil pioche uniquement parmi les projets ayant
 `"featured": true` dans `projects.json`. Pour changer la sélection, il
 suffit de basculer ce champ à `true` ou `false` sur les projets voulus —
 rien à modifier ailleurs.
+
+## Changer le visuel de la mosaïque sans toucher à la fiche
+
+Par défaut, la vignette de la mosaïque reprend la photo principale (`image`).
+Pour afficher une autre photo dans la mosaïque (et les vignettes « Autres
+projets ») sans changer la photo principale de la fiche ni le fond d'accueil,
+ajouter `"tileImage": "assets/images/<id>/06.jpg"`. Cette image doit aussi
+être créditée dans `data/credits.json`.
