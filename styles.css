@@ -1934,3 +1934,28 @@ mark.hl {
     color: inherit;
     padding: 0 2px;
 }
+
+/* Essai (déc. 2026) : titres surlignés en jaune LEF-T, comme les mots-clés.
+   Pour revenir en arrière, supprimer ce bloc. */
+.page-header h1,
+.partners-section h2,
+.tools-section h2,
+.services-cards .service-card-title {
+    display: inline-block;
+    background: linear-gradient(transparent 58%, rgba(244, 213, 43, 0.75) 58%);
+    padding: 0 4px;
+}
+
+.services-cards .service-card-title {
+    display: inline;
+    align-self: flex-start; /* la vignette est en flex : le titre ne prend que la largeur du texte */
+    border-bottom: none;
+    padding: 0 4px;
+    line-height: 1.6;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.services-cards .service-card-text {
+    margin-top: 10px;
+}

@@ -225,10 +225,13 @@ fonctionnement établi est :
   jaune + 1–2 phrases, plus de sections détaillées 01–07 ni d'exemples de projets). Textes courts
   dans le dict SHORT de tools/gen_activites.py ; les textes longs y restent (inutilisés). Ancienne
   version gardée dans « Claude outputs/_to_delete/activites_version_detaillee.html ».
-- **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
-  radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
-  la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,
-  Marais du Refuge. Entité, textes, photos et crédits à demander à Paul pour chacun.
+- **Projets à ajouter plus tard (liste de Paul, mise à jour le 10 déc. 2026 — ne rien faire avant qu'il le demande)** :
+  zoo de Hellabrunn (Munich) : Urwaldhaus, Schildkrötenhaus, Dschungelzelt, Großvoliere ;
+  projets DBDS biogaz ; radôme de Pleumeur-Bodou ; radôme de Raisting (+ mission de monitoring) ;
+  Picpus ; Le Marais du Refuge ; façade de la tour Pleyel. Cités le 1er déc. mais pas repris le
+  10 déc. : projet Airbus, missions d'AMO (à confirmer avec Paul). Entité, textes, photos et
+  crédits à demander pour chacun. Une photo du Dschungelzelt (FTR) existe dans Dedalis/
+  03_Communication/Presentation_Dedalis/_photos/Toile_tendue/ftr_urwald_hellabrun_9-1536x1152.jpg.
 - **Reste à faire, si Paul le demande** : 14 autres projets de ce même pptx n'ont pas
   encore été sélectionnés/ajoutés. Ne pas les ajouter sans qu'il les ait explicitement
   choisis.
