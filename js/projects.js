@@ -42,7 +42,7 @@ async function loadProjects() {
     }
 }
 
-// size : 'small' (défaut), 'large-left' ou 'large-right' (voir arrangeMosaic).
+// size : 'small' (défaut), 'large-left', 'large-right' ou 'span-N' (voir arrangeMosaic).
 // Hors mosaïque (vignettes « Autres projets »), toutes les tuiles sont petites.
 // Entité ayant réalisé le projet ("firm" dans projects.json → tableau "firms" :
 // LEF-T, LEICHT France, LEICHT (Allemagne), FTR). Renvoie le nom affiché, ou ''
@@ -80,7 +80,17 @@ function generateProjectCard(project, size) {
     // Tuile double (2 × 2) dans la mosaïque, à gauche ou à droite de son bloc.
     card.className = 'project-tile' + (size === 'large-left' ? ' project-tile--large project-tile--left'
         : size === 'large-right' ? ' project-tile--large project-tile--right'
-        : (typeof size === 'string' && size.indexOf('fill-') === 0) ? ' project-tile--' + size : '');
+        : '');
+    // Dernière rangée incomplète : tuile élargie sur N colonnes (voir arrangeMosaic),
+    // à la hauteur d'une petite tuile.
+    if (typeof size === 'string' && size.indexOf('span-') === 0) {
+        const span = parseInt(size.slice(5), 10);
+        if (span > 1) {
+            card.className += ' project-tile--wide';
+            card.style.gridColumn = 'span ' + span;
+            card.style.aspectRatio = span + ' / 1';
+        }
+    }
     card.href = url;
     card.innerHTML = html;
     return card.outerHTML;
@@ -120,35 +130,69 @@ function hasImage(project) {
     return !!project.image;
 }
 
-// Rythme de la mosaïque : blocs de 5 tuiles = 1 grande (2 × 2) + 4 petites,
-// la grande alternant à gauche puis à droite (zigzag). Les grandes tuiles sont
-// prises parmi les projets "tile": "large" (dans l'ordre de projects.json), les
-// petites parmi les autres. Une grande tuile n'est placée que s'il reste au
-// moins 4 petites pour compléter son bloc (sinon elle s'affiche en petit), ce
-// qui évite les trous, y compris quand on filtre par catégorie.
-function arrangeMosaic(projects) {
+// Rythme de la mosaïque (déc. 2026) : trame de petits carrés, 6 par rangée sur
+// grand écran, 4 sur tablette, 2 sur mobile (le nombre de colonnes est lu dans
+// le CSS, voir mosaicColumns). Blocs de 2 rangées = 1 grande tuile (2 × 2)
+// + (2 × colonnes − 4) petites, la grande alternant à gauche puis à droite
+// (zigzag) ; ou, à 6 colonnes, 2 grandes aux deux bouts + 4 petites au milieu. Les grandes tuiles sont les projets "tile": "large" (dans l'ordre
+// de projects.json), les petites les autres. Une grande tuile n'est placée que
+// s'il reste assez de petites pour compléter son bloc (sinon elle s'affiche en
+// petit), ce qui évite les trous, y compris quand on filtre par catégorie.
+function mosaicColumns() {
+    const grid = document.querySelector('.projects-mosaic');
+    if (!grid) return 6;
+    const n = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+    return n || 6;
+}
+
+function arrangeMosaic(projects, cols) {
+    cols = cols || 6;
+    const perBlock = Math.max(0, 2 * cols - 4);
     const large = projects.filter(function(p) { return p.tile === 'large'; });
     const small = projects.filter(function(p) { return p.tile !== 'large'; });
     const out = [];
     let side = 'left';
-    while (large.length && small.length >= 4) {
+    // Sur 2 colonnes (mobile), la grande tuile occupe toute la largeur : un
+    // bloc = 1 grande + 2 petites (une rangée).
+    const need = cols <= 2 ? 2 : perBlock;
+    // À 6 colonnes et plus, s'il y a trop peu de petites tuiles pour donner un
+    // bloc complet à chaque grande, on pose aussi des blocs à deux grandes
+    // tuiles (une à chaque bout) avec (2 × colonnes − 8) petites au milieu.
+    const needDouble = 2 * cols - 8;
+    while (large.length && need) {
+        if (cols >= 6 && large.length >= 2 && small.length >= needDouble
+                && small.length < need * large.length) {
+            out.push({ project: large.shift(), size: 'large-left' });
+            out.push({ project: large.shift(), size: 'large-right' });
+            small.splice(0, needDouble).forEach(function(p) { out.push({ project: p, size: 'small' }); });
+            continue;
+        }
+        if (small.length < need) break;
         out.push({ project: large.shift(), size: 'large-' + side });
-        small.splice(0, 4).forEach(function(p) { out.push({ project: p, size: 'small' }); });
+        small.splice(0, need).forEach(function(p) { out.push({ project: p, size: 'small' }); });
         side = (side === 'left') ? 'right' : 'left';
     }
     // Reste : grandes tuiles sans bloc complet + petites restantes, en petit.
     const rest = large.concat(small);
     rest.forEach(function(p) { out.push({ project: p, size: 'small' }); });
-    // Dernière rangée incomplète (1 à 3 tuiles sur 4) : les tuiles s'élargissent
-    // pour remplir la rangée plutôt que de laisser une tuile isolée.
-    const tail = rest.length % 4;
-    if (tail) {
-        out.slice(out.length - tail).forEach(function(item, i) {
-            item.size = 'fill-' + tail + '-' + (i + 1);
+    // Dernière rangée incomplète : les tuiles s'élargissent pour remplir la
+    // rangée plutôt que de laisser un trou (ex. 4 tuiles sur 6 → 2+2+1+1).
+    const tail = rest.length % cols;
+    if (tail && cols > 2) {
+        const base = Math.floor(cols / tail);
+        let extra = cols % tail;
+        out.slice(out.length - tail).forEach(function(item) {
+            const span = base + (extra > 0 ? 1 : 0);
+            if (extra > 0) extra--;
+            item.size = 'span-' + span;
         });
+    } else if (tail && cols === 2) {
+        out[out.length - 1].size = 'span-2';
     }
     return out;
 }
+
+let mosaicCols = 0;
 
 function displayProjects(category) {
     let projects = publishedProjects();
@@ -158,7 +202,8 @@ function displayProjects(category) {
 
     // Il peut y avoir plusieurs conteneurs .projects-mosaic sur une même page
     // (un par bloc de langue .lang-fr / .lang-en) : on les met tous à jour.
-    const cardsHTML = arrangeMosaic(projects.filter(hasImage)).map(function(item) {
+    mosaicCols = mosaicColumns();
+    const cardsHTML = arrangeMosaic(projects.filter(hasImage), mosaicCols).map(function(item) {
         return generateProjectCard(item.project, item.size);
     }).join('');
     document.querySelectorAll('.projects-mosaic').forEach(function(container) {
@@ -253,6 +298,13 @@ async function initProjects() {
 
 // Se remettre à jour automatiquement quand la langue change (voir load-includes.js,
 // qui déclenche cet événement dans saveLanguage()).
+// Changement de largeur d'écran : on recompose la mosaïque si le nombre de
+// colonnes change (6 / 4 / 2).
+window.addEventListener('resize', function() {
+    if (!document.querySelector('.projects-mosaic') || !mosaicCols) return;
+    if (mosaicColumns() !== mosaicCols) displayProjects(currentCategory);
+});
+
 window.addEventListener('lang-changed', function() {
     if (!projectsData) return;
     refreshFilters();

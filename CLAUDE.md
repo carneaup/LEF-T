@@ -194,6 +194,18 @@ fonctionnement établi est :
   robotique) = tuile sombre typographique en attendant des visuels. Crédits des vignettes via
   `data-credit-src` + js/credits.js. Texte d'accueil « La juste matière, au bon endroit »
   rédigé avec Paul dans le chat, pas encore intégré.
+- Déc. 2026 : **mosaïque passée à 6 petits carrés par rangée** à la demande explicite de Paul
+  (remplace la règle « ne pas revenir aux 8/6 colonnes » plus haut). 6 col. > 1100 px, 4 sur
+  tablette, 2 sur mobile ; arrangeMosaic(projects, cols) lit le nombre de colonnes dans le CSS
+  et recompose au redimensionnement. Blocs de 2 rangées : 1 grande (2 × 2) + (2·cols − 4)
+  petites en zigzag, ou à 6 col. 2 grandes aux deux bouts + 4 petites quand les petites
+  manquent. Dernière rangée incomplète : tuiles élargies en style inline (span N).
+  Avec 18 projets : 2 blocs + une rangée de 3 tuiles élargies.
+- Déc. 2026 : Dédalis ajouté aux partenaires (logo depuis Nextcloud Dedalis/03_Communication/
+  Charte_graphique/00_Logo) ; partenaires sur 4 colonnes. Sous-titre « Structures, Façades,
+  Technologies » sous le logo, page d'accueil seulement (clé header.tagline) ; menu mobile
+  revu (menu à gauche, FR/EN à droite). Texte de présentation « La juste matière » + culture
+  de la fabrication destiné à la page Bureau, en cours de validation avec Paul.
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,

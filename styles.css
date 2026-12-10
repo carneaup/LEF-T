@@ -453,33 +453,29 @@ body.home-page .header .lang-current {
 
 /* Mosaïque de projets
    Rythme régulier (voir arrangeMosaic() dans js/projects.js) : blocs de
-   2 rangées × 4 colonnes = 1 grande tuile + 4 petites, la grande alternant à
-   gauche puis à droite. 4 colonnes sur ordinateur et tablette, 2 sur mobile.
+   2 rangées = 1 grande tuile (2 × 2) + les petites autour, la grande alternant
+   à gauche puis à droite. 6 colonnes sur ordinateur, 4 sur tablette, 2 sur mobile.
    Largeur alignée sur l'en-tête (1400 px max). */
 .projects-mosaic {
     --mosaic-width: min(1400px, calc(100vw - 80px));
     width: var(--mosaic-width);
     margin-left: calc(50% - var(--mosaic-width) / 2);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* Trame de 6 petits carrés par rangée (déc. 2026) ; 4 sur tablette, 2 sur
+       mobile. arrangeMosaic() lit ce nombre de colonnes pour composer les blocs. */
+    grid-template-columns: repeat(6, 1fr);
     grid-auto-flow: dense; /* les petites tuiles comblent l'espace à côté des grandes */
-    gap: 12px;
+    gap: 10px;
 }
 
-/* Dernière rangée incomplète (voir arrangeMosaic) : 1 tuile → toute la largeur,
-   2 tuiles → une demi-rangée chacune, 3 tuiles → 2 + 1 + 1 colonnes. Les tuiles
-   élargies gardent la hauteur d'une petite tuile. */
-.projects-mosaic .project-tile--fill-1-1 {
-    grid-column: span 4;
-    aspect-ratio: 4 / 1;
+@media (max-width: 1100px) {
+    .projects-mosaic {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
-.projects-mosaic .project-tile--fill-2-1,
-.projects-mosaic .project-tile--fill-2-2,
-.projects-mosaic .project-tile--fill-3-1 {
-    grid-column: span 2;
-    aspect-ratio: 2 / 1;
-}
+/* Dernière rangée incomplète : arrangeMosaic() élargit les tuiles restantes
+   (grid-column: span N en style inline, hauteur d'une petite tuile). */
 
 /* Page Projets : titre, filtres et « Autres références » alignés sur la mosaïque. */
 .page-projets .lang-block .page-header,
@@ -510,7 +506,7 @@ body.home-page .header .lang-current {
 }
 
 .projects-mosaic .project-tile--right {
-    grid-column: 3 / span 2;
+    grid-column: -3 / -1;
 }
 
 .projects-mosaic .project-tile--large h3 {
@@ -617,19 +613,6 @@ body.home-page .header .lang-current {
     .projects-mosaic .project-tile--left,
     .projects-mosaic .project-tile--right {
         grid-column: 1 / -1;
-    }
-
-    /* Dernière rangée sur 2 colonnes : seule une tuile restée seule s'élargit. */
-    .projects-mosaic .project-tile--fill-2-1,
-    .projects-mosaic .project-tile--fill-2-2 {
-        grid-column: span 1;
-        aspect-ratio: 1;
-    }
-
-    .projects-mosaic .project-tile--fill-1-1,
-    .projects-mosaic .project-tile--fill-3-1 {
-        grid-column: 1 / -1;
-        aspect-ratio: 2 / 1;
     }
 
     /* Petites tuiles : légende réduite au titre. */
