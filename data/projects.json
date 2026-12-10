@@ -428,7 +428,7 @@
       "image": "assets/images/memorial-alsace-moselle/cover.jpg",
       "category": "structure",
       "featured": false,
-      "year": "2025",
+      "year": "En cours",
       "location": "Schirmeck, France",
       "location_en": "Schirmeck, France",
       "description": [
@@ -451,7 +451,8 @@
       },
       "facts_en": {
         "surface": "219 m² (indoor) / 282 m² (outdoor)"
-      }
+      },
+      "year_en": "Ongoing"
     },
     {
       "id": "step-wurtzbourg",
@@ -546,7 +547,7 @@
       "image": "assets/images/cnam-intechmer/cover.jpg",
       "category": "structure",
       "featured": false,
-      "year": "2026",
+      "year": "En cours",
       "location": "Cherbourg-en-Cotentin, France",
       "location_en": "Cherbourg-en-Cotentin, France",
       "description": [
@@ -571,7 +572,8 @@
       "facts_en": {
         "surface": "3,745 m² (existing + extension), including 2,166 m² of extension"
       },
-      "tile": "large"
+      "tile": "large",
+      "year_en": "Ongoing"
     },
     {
       "id": "fachhochschule-rosenheim",

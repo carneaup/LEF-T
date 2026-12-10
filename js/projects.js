@@ -204,8 +204,24 @@ function arrangeMosaic(projects, cols) {
 
 let mosaicCols = 0;
 
+// Déc. 2026 : projets classés par date, du plus récent au plus ancien. Un projet
+// « En cours » (année non numérique) passe en tête ; à année égale, l'ordre de
+// projects.json est conservé.
+function projectYear(p) {
+    const m = String(p.year || '').match(/\d{4}/g);
+    if (!m) return p.year ? 9999 : 0; // "En cours" en tête, sans année en fin
+    return Math.max.apply(null, m.map(Number));
+}
+
+function sortByDate(projects) {
+    return projects
+        .map(function(p, i) { return { p: p, i: i }; })
+        .sort(function(a, b) { return (projectYear(b.p) - projectYear(a.p)) || (a.i - b.i); })
+        .map(function(x) { return x.p; });
+}
+
 function displayProjects(category) {
-    let projects = publishedProjects();
+    let projects = sortByDate(publishedProjects());
     if (category !== 'all') {
         projects = projects.filter(function(p) { return p.category === category; });
     }
