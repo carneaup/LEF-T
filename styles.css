@@ -1863,3 +1863,21 @@ body:not(.home-page) > main {
     font-style: italic;
     opacity: 0.7;
 }
+
+/* Page Bureau : liste des domaines de prédilection dans le texte de présentation. */
+.about-text p {
+    margin-bottom: 1em;
+}
+
+.about-list {
+    margin: -0.4em 0 1em 1.2em;
+    padding: 0;
+}
+
+.about-list li {
+    margin-bottom: 0.15em;
+}
+
+.about-list li::marker {
+    color: var(--accent-yellow);
+}
