@@ -1959,3 +1959,43 @@ mark.hl {
 .services-cards .service-card-text {
     margin-top: 10px;
 }
+
+/* Filtres de la page Projets (déc. 2026) : onglets texte sobres au lieu de
+   pastilles bleues ; filtre actif surligné en jaune LEF-T. */
+.projects-filters {
+    gap: 4px 26px;
+    margin-top: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.projects-filters button {
+    padding: 2px 2px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    opacity: 0.6;
+    transition: opacity 0.2s ease, background-size 0.25s ease;
+    background-image: linear-gradient(rgba(244, 213, 43, 0.85), rgba(244, 213, 43, 0.85));
+    background-repeat: no-repeat;
+    background-position: 0 85%;
+    background-size: 0 40%;
+}
+
+.projects-filters button:hover {
+    background-color: transparent;
+    opacity: 1;
+    background-size: 100% 40%;
+}
+
+.projects-filters button.active {
+    background-color: transparent;
+    color: var(--primary-dark);
+    opacity: 1;
+    background-size: 100% 40%;
+}
