@@ -1883,7 +1883,7 @@ body:not(.home-page) > main {
    une ou deux phrases sous chaque image, sans section détaillée. */
 .services-cards {
     gap: 56px 40px;
-    margin-bottom: 20px;
+    margin-bottom: 80px !important;
 }
 
 .services-cards .service-card {

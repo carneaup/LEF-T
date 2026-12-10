@@ -84,7 +84,6 @@ def block(lang):
         o.append(f'                    <p class="service-card-text">{e(short)}</p>')
         o.append('                </div>')
     o.append('            </div>')
-    o.append(f'            <div class="services-cta"><a class="link-chip" href="projets.html">{allp}</a> <a class="link-chip" href="contact.html">{cta}</a></div>')
     o.append('        </div>')
     return '\n'.join(o)
 
