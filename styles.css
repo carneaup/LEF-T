@@ -1719,9 +1719,6 @@ body.lightbox-open {
 }
 
 @media (max-width: 600px) {
-    .services-intro p {
-        font-size: 1rem;
-    }
 
     .service-detail {
         grid-template-columns: 1fr;
