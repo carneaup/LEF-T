@@ -221,6 +221,10 @@ fonctionnement établi est :
 - Déc. 2026 : **texte de présentation de la page Bureau** = texte final rédigé par Paul (2 paragraphes :
   bureau structure à Belleville, mixité franco-allemande, ingénierie de proximité, programmes et
   missions expertise/AMO/MOE/EXE ; domaines + culture de la fabrication + innovation), traduit en EN.
+- Déc. 2026 : page Activités passée en **version courte** (vignettes espacées 4 colonnes, titre souligné
+  jaune + 1–2 phrases, plus de sections détaillées 01–07 ni d'exemples de projets). Textes courts
+  dans le dict SHORT de tools/gen_activites.py ; les textes longs y restent (inutilisés). Ancienne
+  version gardée dans « Claude outputs/_to_delete/activites_version_detaillee.html ».
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,

@@ -1881,3 +1881,52 @@ body:not(.home-page) > main {
 .about-list li::marker {
     color: var(--accent-yellow);
 }
+
+/* Page Activités, version courte (déc. 2026) : vignettes espacées, titre et
+   une ou deux phrases sous chaque image, sans section détaillée. */
+.services-cards {
+    gap: 56px 40px;
+    margin-bottom: 20px;
+}
+
+.services-cards .service-card {
+    background: none;
+    border-bottom: none;
+    transform: none;
+    box-shadow: none;
+}
+
+.services-cards .service-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.services-cards .service-card-img {
+    margin-bottom: 16px;
+}
+
+.services-cards .service-card-title {
+    padding: 0 0 8px;
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent-yellow);
+    display: inline-block;
+}
+
+.services-cards .service-card-text {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-dark);
+}
+
+.services-cta {
+    margin-top: 60px !important;
+}
+
+@media (max-width: 600px) {
+    .services-cards {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}

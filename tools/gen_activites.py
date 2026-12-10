@@ -55,6 +55,8 @@ A = [
    "With Leicht-bikes, we put our know-how into bike design: finite element analysis of carbon frames, modal analysis, and the development of a cargo bike designed for the city.",
    "Our work on 3D concrete printing builds on a PhD completed at École des Ponts ParisTech and has led to several scientific publications."])),
 ]
+SHORT = {'conception': ("Aux côtés de l'architecte, nous cherchons le système porteur le plus juste : la bonne matière au bon endroit, simple à construire.", 'Alongside the architect, we look for the most fitting load-bearing system: the right material in the right place, simple to build.'), 'calcul': ("Calcul des structures et de leurs assemblages selon les Eurocodes, jusqu'aux éléments finis pour les ouvrages hors du commun.", 'Analysis of structures and their connections to the Eurocodes, up to finite element models for out-of-the-ordinary structures.'), 'expertise': ('Comprendre comment tient un ouvrage existant avant de le transformer : diagnostic, solutions de renfort, potentiel de surélévation.', 'Understanding how an existing building stands before transforming it: assessment, strengthening solutions, potential for vertical extension.'), 'modelisation': ("Des maquettes paramétriques ou BIM, partagées avec l'architecte et les entreprises, jusqu'aux pièces de fabrication.", 'Parametric or BIM models, shared with the architect and contractors, down to the fabrication parts.'), 'programmation': ('Nos propres outils (Grasshopper, Rhino.Inside, plugins RFEM et Cadwork) pour explorer, optimiser et automatiser.', 'Our own tools (Grasshopper, Rhino.Inside, RFEM and Cadwork plugins) to explore, optimise and automate.'), 'robotique': ('Impression 3D béton et fabrication robotique : une conception pensée pour le procédé, avec notre partenaire Dédalis.', '3D concrete printing and robotic fabrication: design tailored to the process, with our partner Dédalis.'), 'recherche': ("Des projets de recherche, de l'impression 3D béton à la conception de vélos, qui nourrissent tous nos projets.", 'Research projects, from 3D concrete printing to bike design, that feed into all our work.')}
+
 INTRO = {
  'fr': ("Activités", "De la première esquisse aux plans de fabrication, nous intervenons à chaque étape de la vie d'un ouvrage : en assistance à maîtrise d'ouvrage, en maîtrise d'œuvre, en études d'exécution ou en expertise. Nous travaillons pour des architectes, des maîtres d'ouvrage et des entreprises, en France comme en Allemagne.", "Exemples", "Voir nos projets", "Un projet ? Parlons-en."),
  'en': ("Services", "From the first sketch to the fabrication drawings, we work at every stage of a building's life: as client's advisor, as design engineer, on detailed design or on surveys. Our clients are architects, building owners and contractors, in France as in Germany.", "Examples", "See our projects", "A project in mind? Let's talk."),
@@ -71,34 +73,16 @@ def block(lang):
     o = [f'        <div class="lang-block lang-{lang}"' + (' style="display: none;"' if lang=='en' else '') + '>',
          '            <div class="page-header">', f'                <h1>{t}</h1>', '            </div>',
          '            <div class="services-intro">', f'                <p>{e(lead)}</p>', '            </div>',
-         '            <nav class="services-cards">']
+         '            <div class="services-cards">']
     for a in A:
         title = a[lang][0]
-        if a.get('paper'):
-            vis = ('<span class="service-card-img service-card-img--paper" aria-hidden="true">'
-                   '<span class="paper-journal">Automation in Construction · 2020</span>'
-                   '<span class="paper-title">Additive manufacturing of cantilever — From masonry to concrete 3D printing</span>'
-                   '<span class="paper-authors">P. Carneau, R. Mesnil, N. Roussel, O. Baverel</span></span>')
-        elif a['img']:
-            vis = f'<span class="service-card-img"><img src="../{a["img"]}" alt="" loading="lazy" data-credit-src="{a["img"]}"></span>'
-        else:
-            vis = f'<span class="service-card-img service-card-img--glyph" aria-hidden="true">{e(a["glyph"])}</span>'
-        o.append(f'                <a class="service-card" href="#{a["id"]}">{vis}<span class="service-card-title">{e(card_title(title))}</span></a>')
-    o.append('            </nav>')
-    o.append('            <div class="services-details">')
-    for i, a in enumerate(A, 1):
-        title, paras = a[lang]
-        o.append(f'                <section class="service-detail" id="{a["id"] if lang=="fr" else a["id"]+"-en"}">')
-        o.append(f'                    <div class="service-detail-num">{i:02d}</div>')
-        o.append('                    <div class="service-detail-body">')
-        o.append(f'                        <h2>{e(title)}</h2>')
-        for p in paras: o.append(f'                        <p>{e(p)}</p>')
-        if a['ex'] or a.get('links'):
-            links = ' '.join(f'<a class="link-chip" href="../projets/projet.html?id={x}">{e(P[x]["title_en"] if lang=="en" and P[x].get("title_en") else P[x]["title"])}</a>' for x in a['ex'])
-            links += ''.join(f' <a class="link-chip" href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in a.get('links', []))
-            o.append(f'                        <p class="service-examples"><span>{exl}</span> {links}</p>')
-        o.append('                    </div>')
-        o.append('                </section>')
+        short = SHORT[a['id']][0 if lang == 'fr' else 1]
+        vis = f'<div class="service-card-img"><img src="../{a["img"]}" alt="" loading="lazy" data-credit-src="{a["img"]}"></div>'
+        o.append(f'                <div class="service-card" id="{a["id"] if lang=="fr" else a["id"]+"-en"}">')
+        o.append(f'                    {vis}')
+        o.append(f'                    <h2 class="service-card-title">{e(card_title(title))}</h2>')
+        o.append(f'                    <p class="service-card-text">{e(short)}</p>')
+        o.append('                </div>')
     o.append('            </div>')
     o.append(f'            <div class="services-cta"><a class="link-chip" href="projets.html">{allp}</a> <a class="link-chip" href="contact.html">{cta}</a></div>')
     o.append('        </div>')
@@ -130,11 +114,6 @@ page = head + '''<body class="page-activites">
     <script src="../script.js"></script>
     <script>
         // Crédits « © Auteur » sur les vignettes (voir js/credits.js).
-        // Les ancres FR et EN diffèrent (#calcul / #calcul-en) : on redirige
-        // les liens des vignettes anglaises vers leurs sections.
-        document.querySelectorAll('.lang-en .service-card').forEach(function (a) {
-            a.setAttribute('href', a.getAttribute('href') + '-en');
-        });
         loadCredits().then(function () {
             document.querySelectorAll('img[data-credit-src]').forEach(function (img) {
                 var el = createCreditElement(img.getAttribute('data-credit-src'));
