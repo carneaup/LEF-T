@@ -218,6 +218,9 @@ fonctionnement établi est :
   d'article (Automation in Construction 2020) + liens DOI ; programmation = capture d'une
   définition Grasshopper fournie par Paul (© LEF-T). La page est générée par **tools/gen_activites.py**
   (textes FR/EN dedans) : modifier le script puis le relancer depuis la racine du site.
+- Déc. 2026 : **texte de présentation de la page Bureau** = texte final rédigé par Paul (2 paragraphes :
+  bureau structure à Belleville, mixité franco-allemande, ingénierie de proximité, programmes et
+  missions expertise/AMO/MOE/EXE ; domaines + culture de la fabrication + innovation), traduit en EN.
 - **Projets à ajouter plus tard (liste de Paul, déc. 2026 — ne rien faire avant qu'il le demande)** :
   radôme de Raisting + la mission de monitoring associée, radôme de Pleumeur-Bodou, façade de
   la tour Pleyel, Schildkrötenhaus et Dschungelzelt, projet Airbus, missions d'AMO, Picpus,
