@@ -1804,3 +1804,29 @@ body.home-page .header .logo-tagline {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Pages courtes (ex. Contact sans formulaire) : le pied de page reste en bas
+   de l'écran au lieu de remonter au milieu. */
+body:not(.home-page) > main {
+    min-height: calc(100vh - 268px);
+}
+
+/* Pastille de lien sans flèche (ex. LinkedIn sur la page Contact). */
+.link-chip--plain::after {
+    content: none;
+}
+
+/* Pied de page : email et LinkedIn au milieu de la ligne du bas. */
+.footer-contact a {
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+.footer-contact a:hover {
+    opacity: 1;
+}
+
+.footer-sep {
+    margin: 0 10px;
+    opacity: 0.5;
+}
