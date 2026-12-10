@@ -60,6 +60,12 @@ INTRO = {
  'en': ("Services", "From the first sketch to the fabrication drawings, we work at every stage of a building's life: as client's advisor, as design engineer, on detailed design or on surveys. Our clients are architects, building owners and contractors, in France as in Germany.", "Examples", "See our projects", "A project in mind? Let's talk."),
 }
 e = html.escape
+# Titres des vignettes : majuscule à chaque mot, sauf les petits mots
+# (et, des, de, du, and…), à la demande de Paul (déc. 2026).
+SMALL = {'et', 'des', 'de', 'du', 'la', 'le', 'les', 'and', 'of', 'the'}
+def card_title(t):
+    return ' '.join(w if (i and w.lower() in SMALL) else w[:1].upper() + w[1:]
+                    for i, w in enumerate(t.split(' ')))
 def block(lang):
     t, lead, exl, allp, cta = INTRO[lang]
     o = [f'        <div class="lang-block lang-{lang}"' + (' style="display: none;"' if lang=='en' else '') + '>',
@@ -77,7 +83,7 @@ def block(lang):
             vis = f'<span class="service-card-img"><img src="../{a["img"]}" alt="" loading="lazy" data-credit-src="{a["img"]}"></span>'
         else:
             vis = f'<span class="service-card-img service-card-img--glyph" aria-hidden="true">{e(a["glyph"])}</span>'
-        o.append(f'                <a class="service-card" href="#{a["id"]}">{vis}<span class="service-card-title">{e(title)}</span></a>')
+        o.append(f'                <a class="service-card" href="#{a["id"]}">{vis}<span class="service-card-title">{e(card_title(title))}</span></a>')
     o.append('            </nav>')
     o.append('            <div class="services-details">')
     for i, a in enumerate(A, 1):
