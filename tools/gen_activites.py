@@ -3,7 +3,7 @@ d = json.load(open('data/projects.json', encoding='utf-8'))
 P = {p['id']: p for p in d['projects']}
 
 A = [
- dict(id='conception', img='assets/images/swatch-group-bienne/cover.jpg', ex=['swatch-group-bienne','memorial-alsace-moselle'],
+ dict(id='conception', img='assets/images/activites/conception-coupe.png', ex=['swatch-group-bienne','memorial-alsace-moselle'],
   fr=("Conception des structures", [
    "Une bonne structure se décide tôt. Aux côtés de l'architecte, nous cherchons le système porteur le plus juste : celui qui sert le projet, met la bonne matière au bon endroit et reste simple à construire.",
    "Membranes et coussins ETFE, charpentes bois et métal, façades complexes, matériaux biosourcés et géosourcés : nous concevons des ouvrages neufs comme des surélévations et des réhabilitations."]),

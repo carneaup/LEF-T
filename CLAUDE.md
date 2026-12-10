@@ -210,7 +210,7 @@ fonctionnement établi est :
   Wurtzbourg repassés en petit). Nouveau champ facultatif **`tileImage`** : visuel de la
   mosaïque / des vignettes, distinct de `image` (photo principale de la fiche + fond d'accueil).
   Villeneuve : tileImage = 02.jpg (charpente intérieure, © LEF-T), image = photo Mathis.
-- Déc. 2026 : vignettes de la page Activités — conception = Swatch (cover), calcul = CFD vélo
+- Déc. 2026 : vignettes de la page Activités — conception = coupe de charpente LEF-T (activites/conception-coupe.png, capture de plan fournie par Paul), calcul = CFD vélo
   (r2-cfd/01.jpg), expertise = Sony Center Berlin (assets/images/activites/, photo de Paul
   créditée LEF-T, horodatage recadré), modélisation 3D **et BIM** = maquette Condorcet (02.jpg),
   robotique = robot emPrinte en impression (© emPrinte ; ancienne photo Dédalis écartée, cf. Dedalis/03_Communication/
